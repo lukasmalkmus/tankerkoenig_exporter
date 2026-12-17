@@ -145,7 +145,7 @@ func (e *Exporter) scrape(ch chan<- prometheus.Metric) error {
 	)
 	for batch := range slices.Chunk(ids, batchSize) {
 		errGroup.Go(func() error {
-			batchPrices, _, err := e.client.Prices.Get(batch...)
+			batchPrices, err := client.GetPrices(e.client, batch...)
 			if err != nil {
 				return err
 			}
